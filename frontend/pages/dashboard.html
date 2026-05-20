@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orizon — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+
+  <nav class="topnav">
+    <div class="nav-logo">ORI<span>ZON</span></div>
+    <div class="nav-links">
+      <a href="/pages/chat.html">💬 Chat</a>
+      <a href="/pages/dashboard.html" class="active">📊 Dashboard</a>
+      <a href="/pages/profil.html">👤 Profil</a>
+    </div>
+    <button class="btn-ghost" onclick="logout()">Déconnexion</button>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <div>
+        <h1>Tableau de bord</h1>
+        <p>Vue d'ensemble — Scoring Écologique & Data Souverain</p>
+      </div>
+      <a href="/pages/chat.html" class="btn-primary">💬 Aller au chat</a>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--top-color:#52B788">
+        <div class="kpi-icon">💬</div>
+        <div class="kpi-value" id="kpi-convs">—</div>
+        <div class="kpi-label">Mes conversations</div>
+      </div>
+      <div class="kpi-card" style="--top-color:#3B82F6">
+        <div class="kpi-icon">🎓</div>
+        <div class="kpi-value" id="kpi-formations">—</div>
+        <div class="kpi-label">Formations disponibles</div>
+      </div>
+      <div class="kpi-card" style="--top-color:#E76F51">
+        <div class="kpi-icon">🌿</div>
+        <div class="kpi-value" id="kpi-eco">—</div>
+        <div class="kpi-label">Score éco moyen / 10</div>
+      </div>
+      <div class="kpi-card" style="--top-color:#8B5CF6">
+        <div class="kpi-icon">🔒</div>
+        <div class="kpi-value" id="kpi-souv">—</div>
+        <div class="kpi-label">Score souverain moyen / 10</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Domaines de formations</div>
+        <div class="chart-sub">Répartition du catalogue</div>
+        <canvas id="chart-domaines" height="180"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Scores moyens par domaine</div>
+        <div class="chart-sub">Éco vs Souverain</div>
+        <canvas id="chart-scores" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- Profil status -->
+    <div id="profil-banner" class="info-banner hidden">
+      <span>⚠️ Votre profil est incomplet — les recommandations ne sont pas personnalisées.</span>
+      <a href="/pages/profil.html" class="btn-mint small">Compléter mon profil →</a>
+    </div>
+
+    <!-- Top formations -->
+    <div class="table-card">
+      <div class="table-header">
+        <div class="chart-title">Top formations — Score global</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="filter-domaine" onchange="loadFormations()" style="padding:6px 12px;border:1px solid #E5E3DC;border-radius:100px;font-size:0.8rem;background:#F7F6F2;cursor:pointer">
+            <option value="">Tous les domaines</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Développement Web">Développement Web</option>
+            <option value="Cybersécurité">Cybersécurité</option>
+            <option value="Design UX/UI">Design UX/UI</option>
+            <option value="Cloud & DevOps">Cloud & DevOps</option>
+          </select>
+          <a href="/pages/chat.html" class="btn-outline small">Demander au chatbot →</a>
+        </div>
+      </div>
+      <div id="formations-table">
+        <div class="loading">Chargement...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

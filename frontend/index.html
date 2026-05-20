@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orizon — Connexion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-wrapper">
+    <!-- Gauche branding -->
+    <div class="auth-brand">
+      <div class="brand-logo">ORI<span>ZON</span></div>
+      <div class="brand-content">
+        <h1>Votre orientation<br><em>e-learning</em><br>intelligente</h1>
+        <p>Recommandations personnalisées avec scoring écologique et souveraineté des données.</p>
+      </div>
+      <div class="brand-stats">
+        <div class="stat"><div class="stat-val">40+</div><div class="stat-label">Formations</div></div>
+        <div class="stat"><div class="stat-val">3</div><div class="stat-label">Scores</div></div>
+        <div class="stat"><div class="stat-val">IA</div><div class="stat-label">Mistral</div></div>
+      </div>
+    </div>
+
+    <!-- Droite formulaire -->
+    <div class="auth-form-side">
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showTab('login')">Connexion</button>
+        <button class="auth-tab" onclick="showTab('register')">Inscription</button>
+      </div>
+
+      <!-- Login -->
+      <div id="tab-login" class="auth-panel active">
+        <h2>Bon retour 👋</h2>
+        <p class="auth-sub">Accédez à votre assistant e-learning</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="vous@email.com">
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" id="login-password" placeholder="••••••••">
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button class="btn-primary full" onclick="login()">Se connecter</button>
+      </div>
+
+      <!-- Register -->
+      <div id="tab-register" class="auth-panel">
+        <h2>Créer un compte</h2>
+        <p class="auth-sub">Rejoignez Orizon gratuitement</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" id="reg-prenom" placeholder="Joan">
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" id="reg-nom" placeholder="MBALLA">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" placeholder="vous@email.com">
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" id="reg-password" placeholder="Minimum 8 caractères" minlength="8">
+        </div>
+        <div id="reg-error" class="form-error hidden"></div>
+        <button class="btn-primary full" onclick="register()">Créer mon compte</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

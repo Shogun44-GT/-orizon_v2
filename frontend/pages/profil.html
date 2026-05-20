@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orizon — Mon Profil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-body">
+
+  <nav class="topnav">
+    <div class="nav-logo">ORI<span>ZON</span></div>
+    <div class="nav-links">
+      <a href="/pages/chat.html">💬 Chat</a>
+      <a href="/pages/dashboard.html">📊 Dashboard</a>
+      <a href="/pages/profil.html" class="active">👤 Profil</a>
+    </div>
+    <button class="btn-ghost" onclick="logout()">Déconnexion</button>
+  </nav>
+
+  <div class="page-container">
+    <div class="page-header">
+      <h1>Mon Profil Apprenant</h1>
+      <p>Remplissez votre profil pour obtenir des recommandations personnalisées et certifiées adaptées à vos besoins.</p>
+    </div>
+
+    <div class="profil-card">
+      <div class="profil-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Domaine cible</h3>
+          <p>Dans quel domaine souhaitez-vous vous former ?</p>
+          <div class="chip-group" id="domaine-group">
+            <div class="chip-select" data-value="Data Science" onclick="selectChip(this, 'domaine')">📊 Data Science & IA</div>
+            <div class="chip-select" data-value="Développement Web" onclick="selectChip(this, 'domaine')">💻 Développement Web</div>
+            <div class="chip-select" data-value="Cybersécurité" onclick="selectChip(this, 'domaine')">🔒 Cybersécurité</div>
+            <div class="chip-select" data-value="Design UX/UI" onclick="selectChip(this, 'domaine')">🎨 Design UX/UI</div>
+            <div class="chip-select" data-value="Cloud & DevOps" onclick="selectChip(this, 'domaine')">☁️ Cloud & DevOps</div>
+            <div class="chip-select" data-value="Marketing Digital" onclick="selectChip(this, 'domaine')">📣 Marketing Digital</div>
+            <div class="chip-select" data-value="Gestion de projet" onclick="selectChip(this, 'domaine')">📋 Gestion de projet</div>
+            <div class="chip-select" data-value="Langues" onclick="selectChip(this, 'domaine')">🌍 Langues</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profil-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Niveau actuel</h3>
+          <p>Quel est votre niveau dans ce domaine ?</p>
+          <div class="chip-group" id="niveau-group">
+            <div class="chip-select" data-value="debutant" onclick="selectChip(this, 'niveau')">🌱 Débutant — je pars de zéro</div>
+            <div class="chip-select" data-value="intermediaire" onclick="selectChip(this, 'niveau')">⚡ Intermédiaire — j'ai des bases</div>
+            <div class="chip-select" data-value="avance" onclick="selectChip(this, 'niveau')">🚀 Avancé — je veux me spécialiser</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profil-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Objectif principal</h3>
+          <p>Qu'est-ce que vous souhaitez accomplir ?</p>
+          <div class="chip-group" id="objectif-group">
+            <div class="chip-select" data-value="emploi" onclick="selectChip(this, 'objectif')">💼 Trouver un emploi</div>
+            <div class="chip-select" data-value="reconversion" onclick="selectChip(this, 'objectif')">🔄 Reconversion professionnelle</div>
+            <div class="chip-select" data-value="competences" onclick="selectChip(this, 'objectif')">📈 Monter en compétences</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profil-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Budget maximum</h3>
+          <div class="chip-group" id="budget-group">
+            <div class="chip-select" data-value="0" onclick="selectChip(this, 'budget')">🆓 Gratuit uniquement</div>
+            <div class="chip-select" data-value="50" onclick="selectChip(this, 'budget')">💶 Jusqu'à 50€</div>
+            <div class="chip-select" data-value="100" onclick="selectChip(this, 'budget')">💶 Jusqu'à 100€</div>
+            <div class="chip-select" data-value="9999" onclick="selectChip(this, 'budget')">♾️ Sans limite</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profil-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Disponibilité hebdomadaire</h3>
+          <div class="chip-group" id="heures-group">
+            <div class="chip-select" data-value="3" onclick="selectChip(this, 'heures')">⏱️ Moins de 5h / semaine</div>
+            <div class="chip-select" data-value="7" onclick="selectChip(this, 'heures')">⏱️ 5 à 10h / semaine</div>
+            <div class="chip-select" data-value="15" onclick="selectChip(this, 'heures')">⏱️ Plus de 10h / semaine</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="profil-error" class="form-error hidden"></div>
+      <div id="profil-success" class="form-success hidden">✅ Profil sauvegardé ! Vos recommandations sont maintenant personnalisées.</div>
+
+      <div style="display:flex;gap:12px;margin-top:24px">
+        <button class="btn-primary" onclick="saveProfil()">💾 Sauvegarder mon profil</button>
+        <button class="btn-outline" onclick="window.location.href='/pages/chat.html'">💬 Aller au chat →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profil.js"></script>
+</body>
+</html>

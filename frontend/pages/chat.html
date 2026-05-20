@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orizon — Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="chat-body">
+
+  <!-- Sidebar -->
+  <div class="chat-sidebar">
+    <div class="sidebar-logo">ORI<span>ZON</span></div>
+    <button class="btn-mint full" onclick="newConversation()">+ Nouvelle conversation</button>
+
+    <div class="sidebar-section">Historique</div>
+    <div id="history-list" class="history-list">
+      <div class="history-empty">Aucune conversation</div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-nav-links">
+        <a href="/pages/profil.html">👤 Mon profil</a>
+        <a href="/pages/dashboard.html">📊 Dashboard</a>
+      </div>
+      <div class="sidebar-user" id="sidebar-user">
+        <div class="user-avatar" id="user-initials">JM</div>
+        <div>
+          <div class="user-name" id="user-name">Chargement...</div>
+          <div class="user-sub">En ligne</div>
+        </div>
+      </div>
+      <button class="btn-ghost small" onclick="logout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Main chat -->
+  <div class="chat-main">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="bot-avatar">OZ</div>
+        <div>
+          <div class="bot-name">Orizon · Assistant IA</div>
+          <div class="bot-status"><span class="pulse"></span>En ligne — Propulsé par Mistral AI</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <div class="score-badge">🌿 Scoring Éco</div>
+        <div class="score-badge">🔒 RGPD</div>
+        <button class="btn-outline small" onclick="downloadRapport()" id="btn-rapport" style="display:none">📄 Rapport PDF</button>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg bot">
+        <div class="msg-avatar">OZ</div>
+        <div class="msg-bubble">
+          Bonjour ! Je suis <strong>Orizon</strong>, votre assistant en orientation e-learning 🎓<br><br>
+          Je recommande des formations adaptées à <strong>votre profil spécifique</strong> — avec trois scores pour chaque formation :<br><br>
+          🎯 <strong>Score de compatibilité</strong> — cette formation est-elle faite pour VOUS ?<br>
+          🌿 <strong>Score Écologique</strong> — impact carbone de la plateforme<br>
+          🔒 <strong>Score Souverain</strong> — vos données sont-elles protégées ?<br><br>
+          Dites-moi ce que vous cherchez !
+        </div>
+      </div>
+    </div>
+
+    <!-- Chips suggestions -->
+    <div class="chat-chips">
+      <button class="chip" onclick="sendChip(this)">Je veux apprendre Python</button>
+      <button class="chip" onclick="sendChip(this)">Formations gratuites Data Science</button>
+      <button class="chip" onclick="sendChip(this)">Reconversion en Dev Web</button>
+      <button class="chip" onclick="sendChip(this)">Certifications en cybersécurité</button>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-zone">
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Posez votre question..." onkeydown="handleKey(event)">
+        <button class="send-btn" onclick="sendMessage()" id="send-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <p class="chat-powered">Propulsé par <strong>Orizon AI</strong> · Scoring Écologique & Data Souverain inclus</p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>
